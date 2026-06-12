@@ -1,7 +1,7 @@
 # CSCN8020 Assignment 1 - Reinforcement Learning Programming
 
 **Student name:** Viraj Mistry  
-**Student ID:** TODO_REPLACE_WITH_YOUR_STUDENT_ID
+**Student ID:** 9088985
 
 ## Summary
 This repository contains one Jupyter Notebook solution for CSCN8020 Assignment 1. It covers four reinforcement learning problems: pick-and-place robot MDP design, manual 2x2 gridworld value iteration, 5x5 gridworld value iteration with synchronous and in-place updates, and off-policy Monte Carlo with importance sampling.
@@ -98,3 +98,9 @@ A helper file named `sitecustomize.py` may also be placed in the project root as
 - A discount factor of gamma = 0.9 is used for the 5x5 value-iteration and Monte Carlo experiments so the comparison is consistent.
 - Monte Carlo estimates are stochastic, so small numerical differences are expected even with a fixed seed.
 - The one-page Brightspace PDF should be updated with your final public GitHub `.git` URL before submission.
+
+## Author
+
+**Viraj Mistry**  
+Student, Applied Artificial Intelligence and Machine Learning  
+Conestoga College
