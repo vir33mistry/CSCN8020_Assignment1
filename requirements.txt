@@ -1,0 +1,9 @@
+numpy
+pandas
+matplotlib
+nbformat
+ipykernel
+
+gym==0.26.2
+pygame
+git+https://github.com/ProfEspinosaAIML/HelloGymMaze.git

@@ -1,0 +1,19 @@
+ValueIteration start | in_place=False gamma=0.9 theta=1e-06
+iteration=1, delta=10.00000000
+iteration=9, delta=0.00000000
+ValueIteration end | iterations=9 elapsed=0.005080s
+
+ValueIteration start | in_place=True gamma=0.9 theta=1e-06
+iteration=1, delta=10.00000000
+iteration=9, delta=0.00000000
+ValueIteration end | iterations=9 elapsed=0.003057s
+
+OffPolicyMC start | episodes=30000 gamma=0.9 max_steps=200
+episode=1, terminal_episodes=1
+episode=6000, terminal_episodes=5314
+episode=12000, terminal_episodes=10667
+episode=18000, terminal_episodes=16046
+episode=24000, terminal_episodes=21411
+episode=30000, terminal_episodes=26758
+OffPolicyMC end | episodes=30000 terminal_episodes=26758 elapsed=8.494642s
+
