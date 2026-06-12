@@ -52,13 +52,46 @@ The notebook includes heatmaps and graphs where they are useful for evaluation:
 
 ## GymMaze / Course Library Note
 
-The assignment PDF asks students to use the GymMaze/Gym development library from the course reference repository. This submission now includes `src/gymmaze_adapter.py`, which imports `gym` and `gym_maze`, registers the course 5x5 maze environment, and runs a small sample interaction when the dependency is installed. The main assignment algorithms still use the custom `GridWorldEnvironment` because Problems 3 and 4 require the exact CSCN8020 reward table with grey states and goal reward.
+The assignment PDF asks students to use the GymMaze/Gym development library from the course reference repository. This repository includes `src/gymmaze_adapter.py`, which safely connects the notebook to the GymMaze course environment.
 
-To install the course library, run:
+Important: GymMaze uses `pygame` rendering. In VS Code or Jupyter, repeatedly calling `env.render()` can open a grey pygame window and may show **Not Responding**. For this reason, the notebook uses GymMaze in **headless/no-render mode** only.
+
+The project uses this safe approach:
+
+```python
+env = gym.make("maze-sample-5x5-v0", enable_render=False)
+```
+
+Do **not** call this in the notebook unless you intentionally want the pygame popup window:
+
+```python
+env.render()
+```
+
+The main graded algorithms still use the custom `GridWorldEnvironment` because Problems 3 and 4 require the exact assignment reward design: grey states, regular states, and the +10 goal reward.
+
+## NumPy / Gym compatibility note
+
+Old `gym==0.26.2` and GymMaze may fail with NumPy 2.x using this error:
+
+```text
+AttributeError: module 'numpy' has no attribute 'bool8'
+```
+
+To prevent that error, `requirements.txt` pins NumPy to a compatible version:
+
+```text
+numpy==1.26.4
+```
+
+If the error still appears, clean the existing virtual environment or run:
 
 ```bash
-pip install git+https://github.com/ProfEspinosaAIML/HelloGymMaze.git
+pip uninstall numpy -y
+pip install numpy==1.26.4
 ```
+
+A helper file named `sitecustomize.py` may also be placed in the project root as an extra safety fix. Python automatically imports it and restores `np.bool8` for old Gym checks.
 
 ## Assumptions and limitations
 - For Problem 2, the reward is treated exactly as written in the assignment, R(s), meaning the current-state reward is used for the manual value-iteration calculation and code verification.

@@ -1,9 +1,12 @@
-numpy
+# Core scientific and notebook libraries
+numpy==1.26.4
 pandas
 matplotlib
 nbformat
 ipykernel
 
+# GymMaze / course library dependencies
+# numpy is pinned to 1.26.4 because gym==0.26.2 and GymMaze expect np.bool8.
 gym==0.26.2
 pygame
 git+https://github.com/ProfEspinosaAIML/HelloGymMaze.git
